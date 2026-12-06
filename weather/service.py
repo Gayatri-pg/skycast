@@ -2,6 +2,7 @@
 
 import asyncio
 import httpx
+import time
 
 from weather.client import get_forecast_async
 
@@ -30,9 +31,10 @@ async def get_all_forecasts():
 
 
 if __name__ == "__main__":
-
+    start = time.perf_counter()
     forecasts = asyncio.run(get_all_forecasts())
+    elapsed = time.perf_counter() - start
 
     for city, days in forecasts.items():
         print(city, "->", days[0])
-    print(f"\nFetched {len(forecasts)} cities ")
+    print(f"\nFetched {len(forecasts)} cities in {elapsed:.2f} seconds"
