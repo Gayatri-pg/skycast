@@ -37,4 +37,4 @@ if __name__ == "__main__":
 
     for city, days in forecasts.items():
         print(city, "->", days[0])
-    print(f"\nFetched {len(forecasts)} cities in {elapsed:.2f} seconds"
+    print(f"\nFetched {len(forecasts)} cities in {elapsed:.2f} seconds")
